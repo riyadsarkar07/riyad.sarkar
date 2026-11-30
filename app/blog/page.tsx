@@ -1,5 +1,42 @@
 import Link from "next/link";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 import { blogPosts } from "@/data/content";
 import { buildMetadata } from "@/lib/seo";
-export const metadata=buildMetadata({title:"Writing",description:"Practical account recovery and security notes.",path:"/blog"});
-export default function BlogPage(){return <main className="portfolio pt-28 pb-16"><div className="portfolio-wrap"><p className="portfolio-kicker">Technical notes</p><h1 className="portfolio-heading">Writing</h1><p className="portfolio-copy">Practical guides to account security and authorised recovery. Editorial revisions are pending owner approval.</p><div className="mt-8 grid gap-4 md:grid-cols-2">{blogPosts.map(post=><article key={post.slug} className="portfolio-card"><p className="text-xs uppercase tracking-wider text-[var(--pf-muted)]">{post.category}</p><h2 className="mt-3 text-xl font-semibold"><Link href={"/blog/"+post.slug} className="hover:underline">{post.title}</Link></h2><p className="portfolio-copy mt-3">{post.excerpt}</p><Link className="portfolio-link mt-4" href={"/blog/"+post.slug}>Read note</Link></article>)}</div></div></main>;}
+
+export const metadata = buildMetadata({
+  title: "Writing",
+  description: "Practical account recovery and security notes by Riyad Sarkar.",
+  path: "/blog",
+});
+
+export default function BlogPage() {
+  return (
+    <main className="portfolio portfolio-page">
+      <div className="portfolio-wrap">
+        <header className="portfolio-page-intro">
+          <p className="portfolio-kicker">Field notes / Writing</p>
+          <h1>Ideas for a safer digital life.</h1>
+          <p className="portfolio-copy">
+            Practical notes on account security, recovery and digital identity. These editorial
+            drafts remain subject to owner review before publication.
+          </p>
+        </header>
+        <div className="portfolio-writing-grid">
+          {blogPosts.map((post) => (
+            <article className="portfolio-writing-card" key={post.slug}>
+              <small><BookOpen size={13} className="mr-1 inline" aria-hidden="true" /> {post.category}</small>
+              <h2 className="mt-3 text-lg font-semibold"><Link href={"/blog/" + post.slug}>{post.title}</Link></h2>
+              <p>{post.excerpt}</p>
+              <div className="mt-auto pt-4 text-xs text-[var(--pf-muted)]">
+                <time dateTime={post.date}>{post.date}</time>
+              </div>
+              <Link href={"/blog/" + post.slug} className="portfolio-text-link">
+                Read note <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </article>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}
