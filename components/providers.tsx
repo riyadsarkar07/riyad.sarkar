@@ -6,15 +6,9 @@ import { LanguageProvider } from "@/lib/i18n";
 import { ToastProvider } from "@/lib/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-/** Global providers: theme, language, toasts, tooltips, motion. */
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="light"
-      enableSystem
-      disableTransitionOnChange
-    >
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
       <MotionConfig reducedMotion="user">
         <LanguageProvider>
           <ToastProvider>
