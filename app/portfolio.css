@@ -45,7 +45,7 @@
 .portfolio-brand-copy { display: grid; gap: .12rem; line-height: 1.1; }
 .portfolio-brand-copy strong { font-size: .94rem; font-weight: 700; letter-spacing: -.025em; }
 .portfolio-brand-copy small { color: var(--pf-muted); font-size: .58rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-.portfolio-nav-list { display: flex; align-items: center; gap: .2rem; }
+.portfolio-nav-list { display: none; align-items: center; gap: .2rem; }
 .portfolio-nav-link {
   display: inline-flex; align-items: center; justify-content: center; min-height: 42px;
   padding: .45rem .72rem; border-radius: 999px; color: var(--pf-muted);
@@ -239,18 +239,18 @@
 .portfolio-contact-section .container { width: min(100% - 2.5rem, 1200px); max-width: 1200px; }
 .portfolio-contact-section .section-title { color: var(--pf-text); font-size: clamp(2rem, 4.5vw, 3.6rem); letter-spacing: -.06em; }
 .portfolio-contact-section .text-muted-foreground { color: var(--pf-muted); }
-.portfolio-contact-section .glass, .portfolio-page .glass {
+.portfolio-contact-section .glass, .portfolio-page .glass, .portfolio-consultation .glass {
   border: 1px solid var(--pf-border); border-radius: 20px; background: var(--pf-surface);
   box-shadow: 0 10px 35px rgba(0,0,0,.04); backdrop-filter: blur(16px);
 }
-.portfolio-contact-section .gradient-border::before, .portfolio-page .gradient-border::before { display: none; }
-.portfolio-contact-section input, .portfolio-contact-section textarea, .portfolio-page input, .portfolio-page textarea, .portfolio-page select {
+.portfolio-contact-section .gradient-border::before, .portfolio-page .gradient-border::before, .portfolio-consultation .gradient-border::before { display: none; }
+.portfolio-contact-section input, .portfolio-contact-section textarea, .portfolio-page input, .portfolio-page textarea, .portfolio-page select, .portfolio-consultation input, .portfolio-consultation textarea, .portfolio-consultation select {
   min-height: 46px; border-color: var(--pf-border); border-radius: 10px; color: var(--pf-text);
   background: var(--pf-surface-soft); box-shadow: none;
 }
-.portfolio-contact-section input::placeholder, .portfolio-contact-section textarea::placeholder, .portfolio-page input::placeholder, .portfolio-page textarea::placeholder { color: var(--pf-muted); opacity: .8; }
-.portfolio-contact-section label, .portfolio-page label { color: var(--pf-text); font-size: .78rem; font-weight: 700; }
-.portfolio-contact-section .bg-grid, .portfolio-page .bg-mesh-blue { opacity: .08; }
+.portfolio-contact-section input::placeholder, .portfolio-contact-section textarea::placeholder, .portfolio-page input::placeholder, .portfolio-page textarea::placeholder, .portfolio-consultation input::placeholder, .portfolio-consultation textarea::placeholder { color: var(--pf-muted); opacity: .8; }
+.portfolio-contact-section label, .portfolio-page label, .portfolio-consultation label { color: var(--pf-text); font-size: .78rem; font-weight: 700; }
+.portfolio-contact-section .bg-grid, .portfolio-page .bg-mesh-blue, .portfolio-consultation .bg-mesh-blue { opacity: .08; }
 .portfolio-contact-section .section-title + p { color: var(--pf-muted); }
 .portfolio-contact-section .hover-lift:hover { transform: translateY(-3px); }
 
@@ -306,6 +306,7 @@
 .portfolio-footer-links a, .portfolio-socials a { color: var(--pf-muted); font-size: .72rem; font-weight: 700; text-decoration: none; }
 .portfolio-footer-links a:hover, .portfolio-socials a:hover { color: var(--pf-accent); }
 
+@media (min-width: 1024px) { .portfolio-nav-list { display: flex; } }
 @media (max-width: 1023px) {
   .portfolio-hero-grid { grid-template-columns: minmax(0,1fr) minmax(280px,.8fr); gap: 2rem; }
   .portfolio-hero-visual { min-height: 450px; }

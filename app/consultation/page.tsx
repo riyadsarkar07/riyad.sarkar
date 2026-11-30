@@ -13,7 +13,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function ConsultationPage() {
   return (
-    <main className="portfolio portfolio-page">
+    <main className="portfolio portfolio-consultation">
       <Consultation variant="page" />
     </main>
   );
