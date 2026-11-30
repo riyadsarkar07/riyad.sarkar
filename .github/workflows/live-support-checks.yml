@@ -29,9 +29,26 @@ jobs:
         run: npm run typecheck
       - name: ESLint
         run: npm run lint
-      - name: Queue status regression tests (Node)
-        run: node --experimental-strip-types --test tests/chat-queue.test.mjs
+      - name: Unit and queue regression tests (Node)
+        run: node --experimental-strip-types --test tests/*.test.mjs
       - name: Production Next.js build
         run: npm run build
+      - name: Local HTTP regression smoke (no production credentials)
+        shell: bash
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ""
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ""
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ""
+          RESEND_API_KEY: ""
+          PORTFOLIO_SMOKE_URL: http://127.0.0.1:3100
+        run: |
+          npm run start -- --port 3100 > /tmp/portfolio-next.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..40}; do
+            if curl -fsS "$PORTFOLIO_SMOKE_URL" >/dev/null; then break; fi
+            sleep 1
+          done
+          node --test tests/public-smoke.test.mjs
       - name: Report commit
         run: echo "Verified source commit $GITHUB_SHA"
