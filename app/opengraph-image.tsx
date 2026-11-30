@@ -80,7 +80,7 @@ export default function OpengraphImage() {
               fontWeight: 600,
             }}
           >
-            Cyber Security Specialist · Digital Recovery Expert
+            Cybersecurity · Digital Account Recovery
           </div>
           <div
             style={{
@@ -101,7 +101,7 @@ export default function OpengraphImage() {
                 marginRight: "12px",
               }}
             />
-            <span>500+ Recoveries · 99% Success · Bangladesh</span>
+            <span>Authorised recovery · Account security · Bangladesh</span>
           </div>
         </div>
       </div>

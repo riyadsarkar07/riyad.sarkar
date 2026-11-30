@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/seo";
+import { caseStudies, publicCases } from "@/data/portfolio";
 import { blogPosts } from "@/data/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -51,5 +52,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...blogRoutes];
+  return [...staticRoutes, ...blogRoutes, { url: `${siteConfig.url}/work` }, ...publicCases(caseStudies).map(item => ({ url: `${siteConfig.url}/work/${item.slug}`, lastModified: new Date(item.lastReviewed) }))];
 }

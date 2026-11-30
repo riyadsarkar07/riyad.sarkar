@@ -27,27 +27,22 @@ export default function PrivacyPage() {
 
       <h2>How it is used</h2>
       <p>
-        Information is used only to provide recovery and security services, confirm bookings, reply to support
-        conversations, protect the service from abuse, and meet legal obligations. I do not sell personal data
-        or use tracking advertising cookies.
+        Information is used to provide recovery and security support, handle bookings, reply to support conversations and protect the service from abuse.
       </p>
 
       <h2>Storage and security</h2>
       <p>
-        Portal data is stored with Supabase under access controls. Files you attach are kept in private storage
-        and are visible only to you and authorised administrators. Consultations are handled confidentially.
+        Portal records are stored with Supabase. Access is governed by account ownership and staff/admin permissions. Contact and booking notifications may be processed by Resend or the configured EmailJS fallback. Avoid submitting passwords, authentication codes, recovery codes or unnecessary personal documents.
       </p>
 
       <h2>Cookies and local storage</h2>
       <p>
-        Essential local storage is used for theme, language, cookie-consent choice, and similar preferences.
-        No third-party advertising cookies are set. You can decline non-essential storage from the consent banner.
+        Local storage is used for theme, language and interface preferences. Authentication uses session cookies. You can clear preferences in your browser; clearing authentication cookies may sign you out.
       </p>
 
       <h2>Retention</h2>
       <p>
-        Account, appointment and support records are kept while your account is active and for a reasonable period
-        afterwards so cases can be audited. You may request deletion of your account data by emailing{" "}
+        Account, appointment and support records may be retained to operate the portal and review cases. A fixed retention schedule has not yet been published. You may request deletion of your account data by emailing{" "}
         {profile.email}.
       </p>
 

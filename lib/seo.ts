@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 /** Global site configuration — edit these once, reused everywhere. */
 export const siteConfig = {
   name: "Riyad Sarkar",
-  title: "Riyad Sarkar — Cyber Security Specialist & Digital Recovery Expert",
+  title: "Riyad Sarkar | Cybersecurity & Digital Account Recovery",
   description:
-    "Premium cyber security specialist and digital recovery expert from Bangladesh. Facebook, Instagram, Google & business account recovery, identity protection and business cyber security.",
+    "Portfolio of Riyad Sarkar, an independent cybersecurity practitioner focused on authorised digital account recovery, account security and practical incident response.",
   url: "https://riyadsarkar.com",
   locale: "en_US",
   keywords: [
@@ -109,19 +109,17 @@ export function personJsonLd() {
     name: siteConfig.name,
     url: siteConfig.url,
     image: `${siteConfig.url}/profile.webp`,
-    jobTitle: "Cyber Security Specialist & Digital Recovery Expert",
+    jobTitle: "Cybersecurity & Digital Account Recovery Specialist",
     description: siteConfig.description,
     knowsAbout: [
       "Cyber Security",
       "Account Recovery",
-      "Digital Forensics",
       "Identity Protection",
-      "Business Security",
+      "Account Security",
     ],
     address: {
       "@type": "PostalAddress",
       addressCountry: "BD",
-      addressRegion: "Dhaka",
     },
     sameAs: [
       siteConfig.socials.github,

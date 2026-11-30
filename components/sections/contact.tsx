@@ -436,6 +436,7 @@ export function Contact() {
                     </div>
 
                     <div>
+                      <p className="mb-3 rounded-lg border border-border p-3 text-sm leading-relaxed text-foreground" id="contact-message-safety">You must own the account or be authorised to act for the owner. Do not submit passwords, authentication codes or recovery codes.</p>
                       <Label htmlFor="contact-message">{t.contact.message}</Label>
                       <Textarea
                         id="contact-message"
