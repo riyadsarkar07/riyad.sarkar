@@ -5,7 +5,7 @@ test("public routes render and protected routes require login", {skip: !base}, a
   const origin = new URL(base);
   assert.ok(["localhost", "127.0.0.1"].includes(origin.hostname), "Smoke tests must target localhost");
   for (const [path, expected] of [
-    ["/", "View Case Studies"], ["/work", "Portfolio &amp; client support portal"],
+    ["/", "Explore selected work"], ["/work", "Work, documented with evidence."],
     ["/work/portfolio-support-portal", "Evidence"], ["/consultation", "recovery codes"],
     ["/blog", "Writing"], ["/blog/how-to-recover-a-hacked-facebook-account", "Official reference destinations"],
     ["/privacy", "Privacy Policy"], ["/terms", "Terms of Use"], ["/login", "login"],
@@ -16,6 +16,9 @@ test("public routes render and protected routes require login", {skip: !base}, a
     assert.ok(html.toLowerCase().includes(expected.toLowerCase()), path + " missing expected content");
     if(path==="/") {
       assert.ok(html.includes("contact-message-safety"));
+      assert.ok(html.includes("portfolio-hero-cinematic"));
+      assert.ok(html.includes("portfolio-hero-atmosphere"));
+      assert.ok(html.includes("portfolio-typing-word"));
       assert.ok(!html.includes("500+ Recoveries"));
     }
   }
