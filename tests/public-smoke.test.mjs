@@ -16,9 +16,9 @@ test("public routes render and protected routes require login", {skip: !base}, a
     assert.ok(html.toLowerCase().includes(expected.toLowerCase()), path + " missing expected content");
     if(path==="/") {
       assert.ok(html.includes("contact-message-safety"));
-      assert.ok(html.includes("portfolio-hero-cinematic"));
-      assert.ok(html.includes("portfolio-hero-atmosphere"));
-      assert.ok(html.includes("portfolio-typing-word"));
+      assert.match(html, /<h1\b[^>]*>\s*<span>Riyad Sarkar<\/span>\s*<\/h1>/);
+      assert.match(html, /<img\b[^>]*\balt="Professional portrait of Riyad Sarkar"/);
+      assert.doesNotMatch(html, /\bportfolio-hero-(?:cinematic|atmosphere)\b/);
       assert.ok(!html.includes("500+ Recoveries"));
     }
   }
