@@ -472,9 +472,10 @@ export function Consultation({ variant = "section" }: ConsultationProps) {
                           rows={4}
                           {...register("message")}
                           aria-invalid={!!errors.message}
+                          aria-describedby={errors.message ? "consultation-message-safety consultation-message-error" : "consultation-message-safety"}
                         />
                         {errors.message && (
-                          <p className="mt-1 text-xs text-red-500">{errors.message.message}</p>
+                          <p id="consultation-message-error" role="alert" className="mt-1 text-xs text-red-500">{errors.message.message}</p>
                         )}
                       </div>
 

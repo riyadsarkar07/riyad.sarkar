@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/seo";
 import { caseStudies, publicCases } from "@/data/portfolio";
-import { blogPosts } from "@/data/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -45,12 +44,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
-    url: `${siteConfig.url}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
 
-  return [...staticRoutes, ...blogRoutes, { url: `${siteConfig.url}/work` }, ...publicCases(caseStudies).map(item => ({ url: `${siteConfig.url}/work/${item.slug}`, lastModified: new Date(item.lastReviewed) }))];
+  return [...staticRoutes, { url: `${siteConfig.url}/work` }, ...publicCases(caseStudies).map(item => ({ url: `${siteConfig.url}/work/${item.slug}`, lastModified: new Date(item.lastReviewed) }))];
 }
