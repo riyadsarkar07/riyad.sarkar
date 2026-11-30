@@ -26,7 +26,7 @@ const STORAGE_KEY = "riyad-portfolio-sound";
  * gentle ambient pad with zero external audio files.
  */
 export function SoundProvider({ children }: { children: ReactNode }) {
-  const [enabled, setEnabled] = useState(true);
+  const [enabled, setEnabled] = useState(false);
   const audioRef = useRef<AudioContext | null>(null);
 
   useEffect(() => {

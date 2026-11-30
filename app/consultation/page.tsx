@@ -7,10 +7,14 @@ export const maxDuration = 30;
 export const metadata: Metadata = buildMetadata({
   title: "Book a Consultation",
   description:
-    "Request a private session with Riyad Sarkar for account recovery, cyber security audit or business protection strategy. Choose a preferred date and time.",
+    "Request a consultation with Riyad Sarkar for authorised account recovery support, incident triage or practical account security guidance.",
   path: "/consultation",
 });
 
 export default function ConsultationPage() {
-  return <Consultation variant="page" />;
+  return (
+    <main className="portfolio portfolio-consultation">
+      <Consultation variant="page" />
+    </main>
+  );
 }

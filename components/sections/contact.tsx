@@ -23,7 +23,7 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { availability, profile, socials } from "@/data/content";
+import { profile, socials } from "@/data/content";
 import { useI18n } from "@/lib/i18n";
 import { useSession } from "@/hooks/use-session";
 import { useToast } from "@/lib/toast";
@@ -31,7 +31,6 @@ import { useLenis } from "@/hooks/use-lenis";
 import { Reveal } from "@/components/effects/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Magnetic } from "@/components/effects/magnetic";
-import { AvailabilityBadge } from "@/components/widgets/availability-badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -219,12 +218,6 @@ export function Contact() {
         />
 
         <Reveal className="mx-auto mt-6 max-w-6xl sm:mt-8">
-          <div className="mb-5 flex flex-col items-center gap-3 sm:mb-6 sm:flex-row sm:justify-center">
-            <AvailabilityBadge />
-            <p className="max-w-md text-center text-xs text-muted-foreground sm:text-left sm:text-sm">
-              {availability.note}
-            </p>
-          </div>
 
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {paths.map((path) => {
@@ -436,6 +429,7 @@ export function Contact() {
                     </div>
 
                     <div>
+                      <p className="mb-3 rounded-lg border border-border p-3 text-sm leading-relaxed text-foreground" id="contact-message-safety">You must own the account or be authorised to act for the owner. Do not submit passwords, authentication codes or recovery codes.</p>
                       <Label htmlFor="contact-message">{t.contact.message}</Label>
                       <Textarea
                         id="contact-message"
@@ -443,7 +437,7 @@ export function Contact() {
                         placeholder={t.contact.messagePlaceholder}
                         {...register("message")}
                         aria-invalid={!!errors.message}
-                        aria-describedby={errors.message ? "contact-message-error" : undefined}
+                        aria-describedby={errors.message ? "contact-message-safety contact-message-error" : "contact-message-safety"}
                       />
                       <FieldError id="contact-message-error" message={errors.message?.message} />
                     </div>
@@ -536,7 +530,7 @@ export function Contact() {
 
               <div className="rounded-2xl border border-dashed border-primary/30 bg-primary/5 p-5 text-center sm:p-6">
                 <p className="text-sm font-medium text-foreground">
-                  {t.hero.verified} · <span className="text-gradient font-bold">{profile.name}</span>
+                  <span className="font-bold">{profile.name}</span>
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
                   {profile.role} — {t.hero.location}

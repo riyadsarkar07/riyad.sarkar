@@ -16,7 +16,8 @@ import {
   Send,
   ShieldCheck,
 } from "lucide-react";
-import { services, consultationTimes } from "@/data/content";
+import { consultationTimes } from "@/data/content";
+import { coreServices } from "@/data/portfolio";
 import { useI18n } from "@/lib/i18n";
 import { useSession } from "@/hooks/use-session";
 import { useToast } from "@/lib/toast";
@@ -29,7 +30,7 @@ import { Label } from "@/components/ui/label";
 import { submitConsultationAction } from "@/app/consultation-action";
 import { ClientTimeoutError, cn, withClientTimeout } from "@/lib/utils";
 
-const serviceOptions = ["General Security Consultation", ...services.map((s) => s.title)];
+const serviceOptions = coreServices.map((s) => s.title);
 
 function nextDays(count: number): Date[] {
   const dates: Date[] = [];
@@ -463,16 +464,18 @@ export function Consultation({ variant = "section" }: ConsultationProps) {
                       </div>
 
                       <div>
-                        <Label htmlFor="consultation-message">{t.consultation.message}</Label>
+                        <p className="mb-3 rounded-lg border border-border p-3 text-sm leading-relaxed text-foreground" id="consultation-message-safety">You must own the account or be authorised to act for the owner. Do not submit passwords, authentication codes or recovery codes.</p>
+                      <Label htmlFor="consultation-message">{t.consultation.message}</Label>
                         <Textarea
                           id="consultation-message"
                           placeholder={t.consultation.messagePlaceholder}
                           rows={4}
                           {...register("message")}
                           aria-invalid={!!errors.message}
+                          aria-describedby={errors.message ? "consultation-message-safety consultation-message-error" : "consultation-message-safety"}
                         />
                         {errors.message && (
-                          <p className="mt-1 text-xs text-red-500">{errors.message.message}</p>
+                          <p id="consultation-message-error" role="alert" className="mt-1 text-xs text-red-500">{errors.message.message}</p>
                         )}
                       </div>
 

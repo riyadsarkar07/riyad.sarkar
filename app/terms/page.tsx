@@ -45,8 +45,7 @@ export default function TermsPage() {
 
       <h2>No guaranteed outcome</h2>
       <p>
-        Recovery and security work depends on platform policies and third-party systems. Past success rates described
-        on the site are illustrative of professional experience, not a warranty for any individual case.
+        Recovery and security work depends on platform policies, third-party systems and available ownership evidence. No recovery, verification or security outcome is guaranteed.
       </p>
 
       <h2>Liability</h2>
