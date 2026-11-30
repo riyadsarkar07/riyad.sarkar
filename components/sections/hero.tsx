@@ -27,8 +27,9 @@ import { TextReveal, LineReveal } from "@/components/effects/text-reveal";
 import { ParticleBackground } from "@/components/effects/particle-background";
 import { MeshBackground } from "@/components/effects/mesh-background";
 import { duration, easeOutExpo } from "@/lib/motion";
+import type { LucideIcon } from "lucide-react";
 
-const roleIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+const roleIcons: Record<string, LucideIcon> = {
   whatsapp: Phone,
   messenger: MessageCircle,
   email: Mail,

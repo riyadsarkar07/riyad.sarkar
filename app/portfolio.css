@@ -86,7 +86,7 @@
   display: flex; align-items: center; gap: .65rem; color: var(--pf-accent);
   font-size: .68rem; line-height: 1.5; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
 }
-.portfolio-status-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--pf-accent); box-shadow: 0 0 0 4px var(--pf-accent-soft); }
+.portfolio-status-dot { position: relative; width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--pf-accent); box-shadow: 0 0 0 4px var(--pf-accent-soft); }
 .portfolio-eyebrow-separator { color: var(--pf-muted); opacity: .7; }
 .portfolio-display {
   max-width: 790px; margin-top: 1.65rem; font-size: clamp(3.35rem, 7.1vw, 6.35rem);
