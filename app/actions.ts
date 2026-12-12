@@ -1371,7 +1371,7 @@ export async function claimChatSessionAction(sessionId: string): Promise<
   const { supabase, user, error } = await requireUser();
   if (!supabase || !user) return { ok: false, error };
 
-  const { data, error: rpcErr } = await supabase.rpc("claim_chat_session", {
+  const { error: rpcErr } = await supabase.rpc("claim_chat_session", {
     p_session_id: sessionId,
   });
   if (rpcErr) return { ok: false, error: chatRpcError(rpcErr.message) };

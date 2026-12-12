@@ -187,7 +187,7 @@ export function LiveChat({
 }) {
   const { user, isLoaded } = useAuth();
   const supabase = useSupabase();
-  const [activeStaffRole, setActiveStaffRole] = useState<string | null>(staffRole);
+  const [activeStaffRole] = useState<string | null>(staffRole);
   const rank = activeStaffRole
     ? (CHAT_STAFF_RANK as Record<string, number>)[activeStaffRole] ?? 0
     : 0;
